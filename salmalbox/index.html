@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>살까말까 | 단위가격 계산기와 생활용품 가격 비교</title>
+<meta name="description" content="살까 말까 고민될 때 여기부터. 두 상품의 가격·용량·배송비를 넣으면 단위가격으로 비교하고, 살까말까 블로그 글을 주제별로 모아 봅니다.">
+
+<link rel="canonical" href="https://tank10311017-pixel.github.io/salmalbox/">
+<meta property="og:url" content="https://tank10311017-pixel.github.io/salmalbox/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="살까말까 | 단위가격 계산기와 생활용품 가격 비교">
+<meta property="og:description" content="살까 말까 고민될 때 여기부터. 두 상품의 가격·용량·배송비를 넣으면 단위가격으로 비교하고, 살까말까 블로그 글을 주제별로 모아 봅니다.">
+<meta property="og:site_name" content="살까말까">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ffdd00'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23c8001e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
+<style>
+:root{--ink:#1c2340;--soft:#59607a;--paper:#fff;--store:#e9edf2;--rail:#b9c2ce;--sale:#ffdd00;--price:#c8001e;
+--sign:"Do Hyeon","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--text:"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--store);color:var(--ink);font:400 1rem/1.7 var(--text);word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid #1f5fd6;outline-offset:2px}
+header{background:var(--paper)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{font:400 1.75rem/1 var(--sign);text-decoration:none}
+.toblog{font-weight:700}
+h1{font:400 clamp(2.1rem,6vw,3.5rem)/1.15 var(--sign);margin:44px 0 10px}
+.lead{margin:0 0 26px;max-width:38em}
+.unit{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-weight:700}
+.unit select{font:inherit;padding:8px 10px;border:1px solid var(--soft);border-radius:4px;background:var(--paper);color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tag{margin:0;padding:20px 22px 22px;border:0;min-width:0;background:var(--paper);border-top:12px solid var(--rail);border-radius:0 0 6px 6px;transition:background-color .2s}
+.tag.win{background:var(--sale);border-top-color:var(--price)}
+.tag .name{width:100%;font:400 1.5rem/1.3 var(--sign);color:var(--ink);background:transparent;border:0;border-bottom:1px dashed var(--soft);padding:2px 0}
+.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin:12px 0 14px;color:var(--price);font-family:var(--sign);line-height:1.05}
+.big span{font-size:1.4rem;color:var(--ink)}
+.big b{font-weight:400;font-size:clamp(3.2rem,9vw,5.6rem)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{font-size:.9rem;font-weight:700}
+.fields input{display:block;width:100%;margin-top:3px;padding:9px 10px;font:400 1.05rem/1.3 var(--text);text-align:right;border:1px solid var(--soft);border-radius:4px;background:#fff;color:var(--ink)}
+.verdict{min-height:4.6em;margin:18px 0 0;font-size:1.1rem}
+.verdict strong{display:block;font:400 1.7rem/1.35 var(--sign)}
+.note{margin:6px 0 0;color:var(--soft);font-size:.92rem}
+.shelf{margin-top:52px}
+.shelf h2{margin:0;padding:8px 20px;background:var(--rail);font:400 1.45rem/1.3 var(--sign)}
+.shelf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 20px}
+.shelf li{background:var(--paper);margin-bottom:20px;border-radius:0 0 6px 6px;position:relative;padding:20px 22px}
+.shelf h3{margin:0 0 8px;font-size:1.2rem;line-height:1.45}
+.shelf h3 a{text-decoration:none}
+.shelf h3 a::after{content:"";position:absolute;inset:0}
+.shelf li:hover h3 a{text-decoration:underline;text-underline-offset:4px}
+.shelf p{margin:0}
+.shelf .when{margin-top:10px;color:var(--soft);font-size:.9rem}
+.shelf summary{cursor:pointer;font-weight:700;padding:8px 0 20px}
+.about{margin:52px 0 0;max-width:40em}
+.about h2{font:400 1.7rem/1.3 var(--sign);margin:0 0 8px}
+footer{margin-top:56px;background:var(--ink);color:#fff;padding:26px 0}
+footer p{margin:0}
+@media(max-width:720px){.pair,.shelf ul{grid-template-columns:1fr}h1{margin-top:30px}.tag{padding:16px}.shelf h2{padding:8px 16px}.shelf li{padding:16px}}
+@media(prefers-reduced-motion:reduce){.tag{transition:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "살까말까", "description": "살까 말까 고민될 때 여기부터. 두 상품의 가격·용량·배송비를 넣으면 단위가격으로 비교하고, 살까말까 블로그 글을 주제별로 모아 봅니다.", "inLanguage": "ko", "sameAs": ["https://blog.naver.com/salmalbox"], "url": "https://tank10311017-pixel.github.io/salmalbox/"}</script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./">살까말까</a><a class="toblog" href="https://blog.naver.com/salmalbox">네이버 블로그 가기</a></div></header>
+<main class="wrap">
+<h1>둘 중 어느 쪽이 더 쌀까요?</h1>
+<p class="lead">가격표의 숫자를 바꿔 보세요. 배송비까지 더한 단위가격으로 비교합니다.</p>
+<form id="calc" autocomplete="off">
+<div class="unit"><label for="u">용량 단위</label>
+<select id="u"><option value="m">길이(m)</option><option value="g">무게(g)</option><option value="ml">부피(ml)</option><option value="매">장수(매)</option><option value="개">개수(개)</option></select></div>
+<div class="pair">
+<fieldset class="tag" aria-label="첫 번째 상품">
+<input class="name" aria-label="첫 번째 상품 이름" value="30롤 팩" maxlength="20">
+<p class="big"><span></span><b></b></p>
+<div class="fields"><label>가격(원)<input name="p" type="number" min="0" inputmode="numeric" value="16500"></label><label>배송비(원)<input name="s" type="number" min="0" inputmode="numeric" value="0"></label>
+<label>묶음 수량<input name="q" type="number" min="0" inputmode="numeric" value="30"></label><label><span class="sz"></span><input name="z" type="number" min="0" step="any" inputmode="decimal" value="25"></label></div>
+</fieldset>
+<fieldset class="tag" aria-label="두 번째 상품">
+<input class="name" aria-label="두 번째 상품 이름" value="24롤 팩" maxlength="20">
+<p class="big"><span></span><b></b></p>
+<div class="fields"><label>가격(원)<input name="p" type="number" min="0" inputmode="numeric" value="17640"></label><label>배송비(원)<input name="s" type="number" min="0" inputmode="numeric" value="0"></label>
+<label>묶음 수량<input name="q" type="number" min="0" inputmode="numeric" value="24"></label><label><span class="sz"></span><input name="z" type="number" min="0" step="any" inputmode="decimal" value="35"></label></div>
+</fieldset>
+</div>
+<div class="verdict" aria-live="polite"><strong id="v1"></strong><span id="v2"></span></div>
+<p class="note">처음 보이는 숫자는 계산 예시이며 실제 판매 가격이 아닙니다. 두루마리 휴지는 겹수와 폭이 같을 때만 길이로 비교하세요.</p>
+</form>
+<section class="shelf"><h2>생활비 연구소</h2><ul><li><h3><a href="https://blog.naver.com/salmalbox/224534437540">두루마리 휴지 가격 비교, 30롤보다 24롤이 쌀 때는? 10m당 계산법</a></h3><p>연말 할인 쿠폰이 곧 사라진다면 어떤 휴지를 장바구니에 담으시겠어요? 30롤에 16,500원, 24롤에 17,640원. 여섯 롤이나 더 주고 1,140원도 덜 내는데 고민할 게 있을까요?</p><p class="when"><time datetime="2026-12-28">2026년 12월 28일</time></p></li><li><h3><a href="https://blog.naver.com/salmalbox/224532717137">2026 연말정산 신용카드 소득공제, 총급여 5천만원이면 체크카드로 바꿀까?</a></h3><p>연말에 10만 원짜리 장을 볼 때, 신용카드와 체크카드 중 어느 쪽을 꺼내시겠어요? 총급여 5천만 원인 직장인이라면 올해 공제 대상 사용액이 1,250만 원을 넘었는지부터 확인해 보세요.</p><p class="when"><time datetime="2026-12-27">2026년 12월 27일</time></p></li></ul></section>
+<section class="shelf"><h2>살림의 기술</h2><ul><li><h3><a href="https://blog.naver.com/salmalbox/224532718826">반찬통은 넘치는데 왜 쓸 통은 없을까? 12개 세트 사기 전 딱 한 가지</a></h3><p>감자조림이 딱 두 숟갈 남았습니다. 식탁을 치우려는데 반찬통에 맞는 뚜껑이 없어요. 하나는 모서리가 뜨고, 하나는 딸깍 소리까지 났는데 반대쪽이 안 잠깁니다.</p><p class="when"><time datetime="2026-12-27">2026년 12월 27일</time></p></li></ul></section>
+
+<section class="about"><h2>살까말까는</h2><p>살까 말까 고민될 때, 여기부터! 가격부터 유지비까지 꼼꼼히 비교해요. 직접 써본 물건은 아쉬운 점도 적어요.</p><p>글과 그림은 AI 도구의 도움을 받아 만듭니다. 가격과 할인 조건은 자주 바뀌니 결제 화면에서 한 번 더 확인하세요.</p></section>
+</main>
+<footer><div class="wrap"><p>© 2026 살까말까</p></div></footer>
+<script>
+(function(){
+var f=document.getElementById('calc'),u=document.getElementById('u'),T=[].slice.call(f.querySelectorAll('.tag')),
+base={m:10,g:100,ml:100,'매':10,'개':1};
+function won(n){return n.toLocaleString('ko-KR',{maximumFractionDigits:n<100?1:0})}
+function read(t){function g(n){var e=t.querySelector('[name='+n+']');return e.value===''?(n==='s'?0:NaN):Number(e.value)}
+var cost=g('p')+g('s'),total=g('q')*g('z');
+return{ok:g('p')>0&&g('s')>=0&&total>0&&isFinite(total),cost:cost,total:total,per:cost/total*base[u.value],name:t.querySelector('.name').value.trim()}}
+function draw(){
+var lab=base[u.value]+u.value+'당',r=T.map(read),v1='',v2='';
+T.forEach(function(t,i){t.classList.remove('win');t.querySelector('.sz').textContent='한 개 용량('+u.value+')';
+t.querySelector('.big span').textContent=lab;t.querySelector('.big b').textContent=r[i].ok?won(r[i].per)+'원':'?'});
+if(!r[0].ok||!r[1].ok){v1='가격, 수량, 용량을 모두 넣으면 비교합니다.'}
+else{var d=Math.abs(r[0].per-r[1].per);
+if(d<0.05){v1='단위가격이 같습니다.';v2='필요한 만큼만 사는 쪽을 고르세요.'}
+else{var w=r[0].per<r[1].per?0:1,a=r[w],b=r[1-w],gap=Math.round(b.per*a.total/base[u.value]-a.cost);
+T[w].classList.add('win');v1='더 싼 쪽: '+(a.name||(w?'두 번째 상품':'첫 번째 상품'))+', '+lab+' '+won(d)+'원 차이';
+v2=gap>0?'이 상품에 배송비가 '+gap.toLocaleString('ko-KR')+'원 더 붙으면 단위가격이 같아집니다.':''}}
+document.getElementById('v1').textContent=v1;document.getElementById('v2').textContent=v2}
+f.addEventListener('input',draw);f.addEventListener('submit',function(e){e.preventDefault()});draw();
+})();
+</script>
+</body>
+</html>
